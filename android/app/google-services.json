@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "836226694126",
+    "project_id": "maroon-match",
+    "storage_bucket": "maroon-match.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:836226694126:android:545580dca1ca7177216cff",
+        "android_client_info": {
+          "package_name": "com.example.maroon_match"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9XGLwE-83yHFsh-cttYQcIwWzlhcGs9I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
