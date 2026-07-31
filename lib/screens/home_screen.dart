@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
@@ -8,11 +9,25 @@ class HomeScreen extends StatelessWidget {
   final AuthService _authService = AuthService();
 
   Future<void> _logout(BuildContext context) async {
-    await _authService.logout();
+    try {
+      await _authService.logout();
+    } on FirebaseAuthException catch (error) {
+      if (!context.mounted) return;
 
-    if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error.message ?? 'Could not log out. Please try again.',
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
 
-    Navigator.of(context).popUntil((route) => route.isFirst);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not log out. Please try again.')),
+      );
+    }
   }
 
   @override

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../widgets/maroon_button.dart';
 import '../widgets/maroon_text_field.dart';
-import 'home_screen.dart';
+
 import 'registration_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -47,10 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (!mounted) return;
 
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => HomeScreen()),
-        (route) => false,
-      );
+      Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
 
